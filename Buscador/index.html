@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- outras tags -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XMRGLZ3HVD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-XMRGLZ3HVD');
+    </script>
+    
+
+
+
+
+    <title>Roog</title>
+    <meta name="description"
+        content="Descubra fornecedores confiáveis no atacado com a Roog. Mais de 200 mil sites indexados para moda, eletrônicos, beleza, automotivo e muito mais. Tudo gratuito e sem cadastro.">
+
+    
+
+    
+    <link rel="icon" type="image/png" href="/static/letra-r.png">
+    <link rel="stylesheet" href="static/style.css">
+
+
+
+   
+</head>
+
+<body>
+
+    <header>
+        <a id="logo" href="/" title="Voltar para a página inicial">Roog</a>
+    </header>
+
+    <main>
+        <p class="sr-only">
+            A Roog é um buscador gratuito com mais de 200 mil links de fornecedores organizados por segmento: moda, eletrônicos,
+            beleza, automotivo e muito mais. Se você busca fornecedores confiáveis para seu negócio, nossa plataforma facilita o
+            acesso direto aos sites dos atacadistas. Tudo gratuito e sem cadastro.
+        </p>
+
+
+
+        <div id="initialContainer"aria-hidden="true">
+           
+            
+            <!-- O campo de busca será inserido aqui no topo via JavaScript -->
+            <h1>Roog</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; margin-bottom: 20px; color: #444;">
+                🔍 Encontre produtos de Qualquer Segmento
+            </p>
+            <!-- MENU CIRCULAR CHAMATIVO -->
+            <!-- MENU CIRCULAR CHAMATIVO -->
+            <section class="menu-circular-wrapper">
+                <!-- spotlight que segue mouse -->
+                <div class="spotlight"></div>
+            
+                <!-- partículas animadas -->
+                <canvas class="particles-canvas"></canvas>
+            
+                <div class="menu-circular-big">
+                    <div class="menu-item" style="--angle: 0deg;" onclick="startSearch('Moda')">👗<span>Moda</span></div>
+                    <div class="menu-item" style="--angle: 72deg;" onclick="startSearch('Eletrônicos')">📱<span>Eletrônicos</span>
+                    </div>
+                    <div class="menu-item" style="--angle: 144deg;" onclick="startSearch('Beleza')">💄<span>Beleza</span></div>
+                    <div class="menu-item" style="--angle: 216deg;" onclick="startSearch('Automotivo')">🚗<span>Automotivo</span>
+                    </div>
+                    <div class="menu-item" style="--angle: 288deg;" onclick="startSearch('Outros')">🔧<span>Outros</span></div>
+                </div>
+            </section>
+            
+           
+
+
+          
+        <section id="vitrine" class="vitrine-container">
+                <button id="prevBtn" aria-label="Anterior" class="carousel-btn">&#8592;</button>
+                <div class="card-carousel-wrapper">
+                    <div class="card-carousel" id="cardCarousel">
+                        <!-- Cards serão inseridos aqui pelo JS -->
+                    </div>
+                </div>
+                <button id="nextBtn" aria-label="Próximo" class="carousel-btn">&#8594;</button>
+            <!-- O carrossel será inserido via JavaScript -->
+            </section>
+        </div>
+
+
+
+
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="results" role="region" aria-live="polite"></div>
+        <div id="pagination" style="text-align:center; margin-top:20px;"></div>
+    </main>
+
+    <script>
+        
+        const produtosEmAlta = [
+                {
+                    url: "https://www.roupasparaatacado.com.br/item/macaquinho-estampado-personagens-adulto",
+                    title: "Macaquinho Estampado Personagens Adulto ",
+                    image: "https://www.roupasparaatacado.com.br/product_images/k/470/macaquinho-estampado-personagens-adulto__80211_thumb.jpg",
+                    price: "R$ 12,06"
+                },
+                // Pode adicionar + produtos aqui
+                 {
+                url: "https://www.roupasnoatacado.com.br/Conjunto-Academia-Feminino",
+                title: "Conjunto Academia Feminino ",
+                image: "https://www.roupasnoatacado.com.br/image/cache/wp/gj/conjuntos%20feminino/Conjunto%20academia%20feminino%20Com%20Estampa%20(1)-300x300.webp",
+                price: "R$ 19,38"
+            },
+
+             
+             {
+                url: "https://www.atacadodoesmalte.com.br/tonalizante-burguesinha-688-marrom-tabaco",
+                title: "Tonalizante Burguesinha 6.88 Marrom Tabaco",
+                image: "https://www.drogaraia.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F11645628.webp&w=3840&q=40",
+                price: "R$ 10,38 "
+            },
+
+             {
+                url: "https://www.virtualmake.com.br/esponja-chanfrada-para-maquiagem-pl04-pcte-c-12-unid",
+                title: "Esponja Chanfrada para Maquiagem 12 unid",
+                image: "https://cdn.awsli.com.br/800x800/1641/1641981/produto/115940346/esponja_chanfrada_para_maquiagem_pl04_pcte_12_unid_virtual_make_500_-a1b9256ed1.jpg",
+                price: "R$ 21,33 "
+            },
+
+            {
+                url: "https://www.maquiagematacado.com.br/escova-magica-desembaracadora-de-cabelo",
+                title: "Escova Mágica Desembaraçadora de Cabelo",
+                image: "https://cdn.awsli.com.br/800x800/404/404800/produto/105680122/0989df46e1.jpg",
+                price: "R$ 2,80 "
+            },
+
+            {
+                url: "https://www.maquiagematacado.com.br/mascara-labial-perfect-kiss-com-colageno-vivai-5035",
+                title: "Máscara Labial Perfect Kiss com Colágeno Vivai ",
+                image: "https://cdn.awsli.com.br/600x1000/404/404800/produto/122759173/3506da0add.jpg",
+                price: "R$ 2,04 "
+            },
+
+
+
+
+
+
+
+
+
+
+            ];
+            // 2. Função para validar imagem
+                function validarImagem(url) {
+                    return new Promise((resolve) => {
+                        const img = new Image();
+                        img.onload = () => resolve(true);
+                        img.onerror = () => resolve(false);
+                        img.src = url;
+                    });
+                }
+
+
+        
+
+
+           // 3. Monta apenas cards com imagens válidas
+            async function montarCards(produtos) {
+                const carousel = document.getElementById('cardCarousel');
+                for (const prod of produtos) {
+                    const imagemValida = await validarImagem(prod.image);
+                    if (!imagemValida) continue;
+
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+            <div class="foguinho-label">🔥 Em Alta</div>
+            <img src="${prod.image}" alt="${prod.title}">
+            <div class="product-info">
+            <h3>${prod.title}</h3>
+            <p class="price">${prod.price}</p>
+            <a href="${prod.url}" class="cta">Conferir</a>
+            </div>
+            `;
+                    carousel.appendChild(card);
+                }
+            }
+
+            // 4. Chama a montagem
+            montarCards(produtosEmAlta);
+
+            // 5. Setas e rolagem automática (mantém igual)
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const scrollAmount = 280;
+
+            prevBtn.addEventListener('click', () => {
+                document.querySelector('.card-carousel-wrapper').scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+
+            nextBtn.addEventListener('click', () => {
+                document.querySelector('.card-carousel-wrapper').scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+
+            setInterval(() => {
+                const wrapper = document.querySelector('.card-carousel-wrapper');
+                const maxScrollLeft = wrapper.scrollWidth - wrapper.clientWidth;
+
+                if (wrapper.scrollLeft >= maxScrollLeft) {
+                    wrapper.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    wrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                }
+            }, 3000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+        const body = document.body;
+        const header = document.querySelector('header');
+        const main = document.querySelector('main');
+        const initialContainer = document.getElementById('initialContainer');
+        const messageDiv = document.getElementById('message');
+        const resultsDiv = document.getElementById('results');
+        const paginationDiv = document.getElementById('pagination');
+        const logo = document.getElementById('logo');
+
+        const form = document.createElement('form');
+        form.id = 'searchForm';
+        form.setAttribute('onsubmit', 'event.preventDefault(); doSearch();');
+
+        const input = document.createElement('input');
+        input.type = 'search';
+        input.id = 'searchInput';
+        input.placeholder = '🔍 Roupas no atacado, vinhos direto da fábrica...';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.setAttribute('aria-label', 'Buscar fornecedores');
+        input.required = true;
+
+
+        
+
+
+
+
+
+
+
+
+
+
+        const btn = document.createElement('button');
+        btn.type = 'submit';
+        btn.id = 'searchBtn';
+        btn.textContent = 'Buscar';
+        btn.style.display = 'none';
+
+        // Container vertical para input + botão (apenas na home)
+            const inputGroup = document.createElement('div');
+            inputGroup.style.display = 'flex';
+            inputGroup.style.flexDirection = 'column';
+            inputGroup.style.alignItems = 'center';
+            inputGroup.style.justifyContent = 'center';
+            inputGroup.style.margin = '0 auto';
+            inputGroup.style.width = '100%';
+            inputGroup.style.maxWidth = '600px';
+
+            // Input
+            input.style.width = '100%';
+            inputGroup.appendChild(input);
+
+           
+
+
+
+
+
+
+
+            // Botão visual centralizado
+            const visibleBtn = document.createElement('button');
+                visibleBtn.type = 'submit';
+                visibleBtn.textContent = 'Buscar Fornecedores';
+                visibleBtn.classList.add('roog-button');
+
+            // Adiciona botão ao container
+            inputGroup.appendChild(visibleBtn);
+
+            // Adiciona container ao form
+            form.appendChild(inputGroup);
+
+
+
+           
+
+        form.appendChild(btn);
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async function doSearch(page = 1) {
+            
+            const query = input.value.trim();
+            if (!query) {
+                alert('Por favor, digite um termo para buscar.');
+                return;
+            }
+
+            const newUrl = `${window.location.origin}${window.location.pathname}?q=${encodeURIComponent(query)}&page=${page}`;
+            window.history.pushState({ path: newUrl }, '', newUrl);
+
+            initialContainer.style.display = 'none';
+            messageDiv.textContent = 'Carregando resultados...';
+            resultsDiv.innerHTML = '';
+            paginationDiv.innerHTML = '';
+
+            if (!header.contains(form)) {
+                header.appendChild(form);
+                // Remove botão visível (Pesquisar Roog) após iniciar a busca
+                const visibleBtn = form.querySelector('button:not(#searchBtn)');
+                if (visibleBtn) visibleBtn.remove();
+                
+                
+                
+            }
+            main.classList.remove('initial-page');
+
+            try {
+                const per_page = 10;
+                const response = await fetch(`/search?q=${encodeURIComponent(query)}&page=${page}&per_page=${per_page}`);
+                if (!response.ok) throw new Error('Erro ao buscar resultados');
+
+                const data = await response.json();
+
+                messageDiv.textContent = '';
+                resultsDiv.innerHTML = '';
+
+                if (!data.results || data.results.length === 0) {
+                    messageDiv.innerHTML = `Nenhum resultado encontrado para "<strong>${escapeHtml(query)}</strong>".`;
+                    paginationDiv.innerHTML = '';
+                    return;
+                }
+
+                data.results.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'result';
+                    div.innerHTML = `
+                <a href="${item.url}"class="title" rel="noopener noreferrer">${item.nome}</a>
+                <div class="url">${item.url}</div>
+                <div class="description">${item.descricao || 'Sem descrição disponível'}</div>
+           
+          `;
+                    resultsDiv.appendChild(div);
+                });
+
+                renderPagination(data.page, per_page, data.total);
+
+            } catch (error) {
+                messageDiv.textContent = `Erro: ${error.message}`;
+                resultsDiv.innerHTML = '';
+                paginationDiv.innerHTML = '';
+            }
+            //aquiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+             // ✅ Adiciona isso AQUI no fim da função:
+            const scrollPos = window.scrollY || window.pageYOffset || 0;
+            history.replaceState({ scrollPos, query, page }, '', window.location.href);
+            
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+         
+
+        function renderPagination(currentPage, perPage, totalResults) {
+            paginationDiv.innerHTML = '';
+            const totalPages = Math.ceil(totalResults / perPage);
+            const maxPagesToShow = 10;
+            let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+            let endPage = startPage + maxPagesToShow - 1;
+            if (endPage > totalPages) {
+                endPage = totalPages;
+                startPage = Math.max(1, endPage - maxPagesToShow + 1);
+            }
+
+            function createPageBtn(page) {
+                const btn = document.createElement('button');
+                btn.textContent = page;
+                btn.style.margin = '0 5px';
+                btn.style.padding = '5px 10px';
+                btn.style.cursor = 'pointer';
+                btn.disabled = (page === currentPage);
+                if (btn.disabled) {
+                    btn.style.fontWeight = 'bold';
+                    btn.style.backgroundColor = '#4285f4';
+                    btn.style.color = 'white';
+                    btn.style.cursor = 'default';
+                }
+                btn.addEventListener('click', () => {
+                    doSearch(page);
+                });
+                return btn;
+            }
+
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = '« Anterior';
+                prevBtn.style.margin = '0 10px';
+                prevBtn.style.cursor = 'pointer';
+                prevBtn.addEventListener('click', () => {
+                    doSearch(currentPage - 1);
+                });
+                paginationDiv.appendChild(prevBtn);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                paginationDiv.appendChild(createPageBtn(i));
+            }
+
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Próximo »';
+                nextBtn.style.margin = '0 10px';
+                nextBtn.style.cursor = 'pointer';
+                nextBtn.addEventListener('click', () => {
+                    doSearch(currentPage + 1);
+                });
+                paginationDiv.appendChild(nextBtn);
+            }
+        }
+
+        function initializePage() {
+            const params = new URLSearchParams(window.location.search);
+            const q = params.get('q');
+            const page = parseInt(params.get('page')) || 1;
+
+            if (q) {
+                input.value = q;
+                if (!header.contains(form)) {
+                    header.appendChild(form);
+                }
+
+                // ✅ Remover botão visível (ex: "Buscar Fornecedores") se ainda estiver no formulário
+                const visibleBtn = form.querySelector('button:not(#searchBtn)');
+                if (visibleBtn) {
+                    visibleBtn.remove(); // ou use: visibleBtn.style.display = 'none';
+                }
+                
+                initialContainer.style.display = 'none';
+                
+                main.classList.remove('initial-page');
+                doSearch(page);
+            } else {
+                input.value = '';
+                if (!initialContainer.contains(form)) {
+                  //aqui
+                    const h1 = initialContainer.querySelector('h1');
+                    if (h1) {
+                        h1.insertAdjacentElement('afterend', form);
+                    } else {
+                        initialContainer.insertBefore(form, initialContainer.firstChild);
+                    }
+                    //fim
+                }
+                initialContainer.style.display = 'flex';
+                 
+                main.classList.add('initial-page');
+                resultsDiv.innerHTML = '';
+                messageDiv.textContent = '';
+                paginationDiv.innerHTML = '';
+            }
+        }
+
+        logo.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.history.pushState({}, '', '/');
+            input.value = '';
+            if (!initialContainer.contains(form)) {
+                // Recria o botão visível "Pesquisar Roog" se não existir
+                let visibleBtn = form.querySelector('button:not(#searchBtn)');
+                if (!visibleBtn) {
+                    visibleBtn = document.createElement('button');
+                    visibleBtn.type = 'submit';
+                    visibleBtn.textContent = 'Buscar Fornecedores';
+                    visibleBtn.className = 'roog-button'; // 🟢 Aqui usa a classe com o estilo padrão definido no <style>
+
+                    // Adiciona o botão ao container do input (inputGroup)
+                    const inputGroup = form.querySelector('div');
+                    if (inputGroup) {
+                        inputGroup.appendChild(visibleBtn);
+                    } else {
+                        form.appendChild(visibleBtn);
+                    }
+                }
+               //aqui
+               const h1 = initialContainer.querySelector('h1');
+                if (h1) {
+                    h1.insertAdjacentElement('afterend', form);
+                } else {
+                    initialContainer.insertBefore(form, initialContainer.firstChild);
+                }
+                //fim
+            }
+            initialContainer.style.display = 'flex';
+            main.classList.add('initial-page');
+            resultsDiv.innerHTML = '';
+            messageDiv.textContent = '';
+            paginationDiv.innerHTML = '';
+            input.focus();
+        });
+
+        window.addEventListener('popstate', () => {
+                // Verifica se está na página inicial ("/")
+                if (window.location.pathname === '/') {
+                    // Limpa os resultados e mostra o estado inicial
+                    input.value = '';
+                    resultsDiv.innerHTML = '';
+                    messageDiv.textContent = '';
+                    paginationDiv.innerHTML = '';
+                    input.focus();
+
+                    // Reinsere o formulário e o botão, se necessário
+                    if (!initialContainer.contains(form)) {
+                        let visibleBtn = form.querySelector('button:not(#searchBtn)');
+                        if (!visibleBtn) {
+                            visibleBtn = document.createElement('button');
+                            visibleBtn.type = 'submit';
+                            visibleBtn.textContent = 'Pesquisar Roog';
+                            visibleBtn.className = 'roog-button';
+
+                            const inputGroup = form.querySelector('div');
+                            if (inputGroup) {
+                                inputGroup.appendChild(visibleBtn);
+                            } else {
+                                form.appendChild(visibleBtn);
+                            }
+                        }
+                        initialContainer.insertBefore(form, initialContainer.firstChild);
+                    }
+
+                    initialContainer.style.display = 'flex';
+                    main.classList.add('initial-page');
+                }
+            });
+        window.addEventListener('load', initializePage);
+
+
+
+
+
+        window.addEventListener('popstate', (event) => {
+                const state = event.state;
+                const params = new URLSearchParams(window.location.search);
+                const q = params.get('q');
+                const page = parseInt(params.get('page')) || 1;
+
+                if (q) {
+                    
+                    input.value = q;
+
+                    doSearch(page).then(() => {
+                        if (state && typeof state.scrollPos === 'number') {
+                            window.scrollTo(0, state.scrollPos);
+                        } else {
+                            window.scrollTo(0, 0);
+                        }
+                    });
+                } else {
+                    // Volta pra página inicial
+                    resultsDiv.innerHTML = '';
+                    messageDiv.textContent = '';
+                    paginationDiv.innerHTML = '';
+                    initialContainer.style.display = 'flex';
+                    main.classList.add('initial-page');
+
+                    if (!initialContainer.contains(form)) {
+                        let visibleBtn = form.querySelector('button:not(#searchBtn)');
+                        if (!visibleBtn) {
+                            visibleBtn = document.createElement('button');
+                            visibleBtn.type = 'submit';
+                            visibleBtn.textContent = 'Pesquisar Roog';
+                            visibleBtn.className = 'roog-button';
+
+                            const inputGroup = form.querySelector('div');
+                            if (inputGroup) {
+                                inputGroup.appendChild(visibleBtn);
+                            } else {
+                                form.appendChild(visibleBtn);
+                            }
+                        }
+                        initialContainer.insertBefore(form, initialContainer.firstChild);
+                    }
+                }
+            });
+
+
+            //Spotlight seguindo o mouse
+                const spotlight = document.querySelector('.spotlight');
+                document.addEventListener('mousemove', e => {
+                    spotlight.style.top = e.clientY + 'px';
+                    spotlight.style.left = e.clientX + 'px';
+                });
+
+                // Partículas no canvas
+                const canvas = document.querySelector('.particles-canvas');
+                const ctx = canvas.getContext('2d');
+                let w, h;
+                let particlesArray = [];
+
+                function resize() {
+                    w = canvas.width = canvas.clientWidth;
+                    h = canvas.height = canvas.clientHeight;
+                }
+                window.addEventListener('resize', resize);
+
+                resize();
+
+                class Particle {
+                    constructor() {
+                        this.x = Math.random() * w;
+                        this.y = Math.random() * h;
+                        this.size = Math.random() * 3 + 1;
+                        this.speedX = (Math.random() - 0.5) * 0.3;
+                        this.speedY = (Math.random() - 0.5) * 0.3;
+                        this.opacity = Math.random() * 0.6 + 0.3;
+                    }
+                    update() {
+                        his.x += this.speedX;
+                        this.y += this.speedY;
+
+                        if (this.x < 0) this.x = w;
+                        else if (this.x > w) this.x = 0;
+                        if (this.y < 0) this.y = h;
+                        else if (this.y > h) this.y = 0;
+                    }
+                    draw() {
+                        ctx.beginPath();
+                        ctx.fillStyle = `rgba(255, 60, 0, ${this.opacity})`;
+                        ctx.shadowColor = 'rgba(255, 60, 0, 0.9)';
+                        ctx.shadowBlur = 8;
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                function initParticles() {
+                    particlesArray = [];
+                    for (let i = 0; i < 60; i++) {
+                        particlesArray.push(new Particle());
+                    }
+                }
+
+                function animate() {
+                    ctx.clearRect(0, 0, w, h);
+                    particlesArray.forEach(p => {
+                        p.update();
+                        p.draw();
+                    });
+                    requestAnimationFrame(animate);
+                }
+
+                initParticles();
+                animate();
+
+            
+
+
+
+
+
+     
+    function startSearch(term) {
+            const input = document.getElementById('searchInput');
+            if (input) {
+                input.value = term;
+                doSearch(); // já chama a função de busca que você tem
+            }
+        }
+
+
+      
+  
+ 
+    
+
+
+
+
+
+        
+    
+    </script>
+
+
+
+</body>
+
+</html>

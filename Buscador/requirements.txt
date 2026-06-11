@@ -1,0 +1,6 @@
+Flask==3.1.1
+itemadapter==0.11.0
+mysql-connector-python
+PyMySQL==1.1.1
+scrapy==2.13.2
+gunicorn
